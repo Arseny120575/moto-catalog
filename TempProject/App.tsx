@@ -32,6 +32,7 @@ const styles = StyleSheet.create({
     fontSize: 23,
     fontWeight: 'bold',
     padding: 16,
+    paddingTop: 40,
     backgroundColor: '#fff',
   },
 });
