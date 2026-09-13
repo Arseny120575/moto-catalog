@@ -1,0 +1,10 @@
+node_modules/
+.gradle/
+build/
+*.log
+.env
+# Временные файлы сборки Android
+android/build/
+android/app/build/
+android/app/.cxx/
+android/.gradle/
