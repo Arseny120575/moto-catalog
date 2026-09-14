@@ -16,6 +16,7 @@ export default function App() {
             title={item.title}
             description={item.description}
             imageUrl={item.imageUrl}
+            onPress={() => alert('Нажат: ' + item.title)}
           />
         )}
       />
