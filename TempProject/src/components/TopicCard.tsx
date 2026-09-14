@@ -1,15 +1,16 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet } from 'react-native';
+import { View, Text, Image, Pressable, StyleSheet } from 'react-native';
 
 interface Props {
   title: string;
   description: string;
   imageUrl?: any;
+  onPress?: () => void;
 }
 
-export function TopicCard({ title, description, imageUrl }: Props) {
+export function TopicCard({ title, description, imageUrl, onPress }: Props) {
   return (
-    <View style={styles.card}>
+    <Pressable onPress={onPress} style={styles.card}>
       {imageUrl ? (
         <Image
           source={typeof imageUrl === 'string' ? { uri: imageUrl } : imageUrl}
@@ -25,7 +26,7 @@ export function TopicCard({ title, description, imageUrl }: Props) {
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.description}>{description}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
