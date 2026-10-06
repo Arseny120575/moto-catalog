@@ -5,7 +5,7 @@ import { FilterButtons } from './src/components/FilterButtons';
 import { useCatalog } from './src/hooks/useCatalog';
 
 export default function App() {
-  const { search, setSearch, filter, setFilter, selected, toggle, list } = useCatalog();
+  const { search, setSearch, filter, setFilter, selected, toggle, list, resetAll } = useCatalog();
 
   return (
     <SafeAreaView style={styles.container}>
@@ -18,9 +18,13 @@ export default function App() {
         onChangeText={setSearch}
       />
 
-      <FilterButtons filter={filter} onFilterChange={setFilter} />
+      <FilterButtons
+        filter={filter}
+        onFilterChange={setFilter}
+        onReset={resetAll}
+      />
 
-      <Text style={styles.counter}>Выбрано (задел под гараж): {selected.length}</Text>
+      <Text style={styles.counter}>Выбрано: {selected.length}</Text>
 
       <FlatList
         data={list}

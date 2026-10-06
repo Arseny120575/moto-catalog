@@ -6,9 +6,10 @@ const BRANDS = ['Yamaha', 'BMW', 'Honda', 'Kawasaki'];
 interface Props {
   filter: string;
   onFilterChange: (brand: string) => void;
+  onReset: () => void;
 }
 
-export function FilterButtons({ filter, onFilterChange }: Props) {
+export function FilterButtons({ filter, onFilterChange, onReset }: Props) {
   return (
     <View style={styles.row}>
       {BRANDS.map((brand) => (
@@ -21,7 +22,7 @@ export function FilterButtons({ filter, onFilterChange }: Props) {
         </Pressable>
       ))}
 
-      <Pressable style={styles.btn} onPress={() => onFilterChange('')}>
+      <Pressable style={styles.btn} onPress={onReset}>
         <Text>Сброс</Text>
       </Pressable>
     </View>
