@@ -22,7 +22,7 @@ export function FilterButtons({ filter, onFilterChange, onReset }: Props) {
         </Pressable>
       ))}
 
-      <Pressable style={styles.btn} onPress={onReset}>
+      <Pressable style={styles.btn} onPress={() => onReset()}>
         <Text>Сброс</Text>
       </Pressable>
     </View>
