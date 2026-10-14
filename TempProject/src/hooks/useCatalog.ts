@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { apiManager } from '../api/apiManager';
 import { Topic } from '../types/Topic';
+import { PostDto } from '../api/posts/postDto';
 import { topics as fixtures } from '../fixtures/topics';
 
 export function useCatalog() {
@@ -19,13 +20,27 @@ export function useCatalog() {
       setLoading(true);
       setError(null);
       try {
-        const data = await apiManager.posts.list(controller.signal);
+        const modelsAmountByMake = 7;
+
+        const yamahaData = await apiManager.posts.list('Yamaha', controller.signal);
+        const bmwData = await apiManager.posts.list('BMW', controller.signal);
+        const hondaData = await apiManager.posts.list('Honda', controller.signal);
+        const kawasakiData = await apiManager.posts.list('Kawasaki', controller.signal);
+
+        const data: PostDto[] = [
+              ...yamahaData.slice(0, modelsAmountByMake),
+              ...bmwData.slice(0, modelsAmountByMake),
+              ...hondaData.slice(0, modelsAmountByMake),
+              ...kawasakiData.slice(0, modelsAmountByMake),
+            ];
+
         const mapped: Topic[] = data.map((m, index) => ({
           id: String(index),
           title: `${m.make} ${m.model}`,
           description: `${m.year} • ${m.type} • ${m.power_hp} л.с.`,
           authorId: m.make,
         }));
+
         setTopics(mapped);
       } catch (e) {
         if (e instanceof Error && e.message === 'cancel') return;
