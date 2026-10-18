@@ -10,4 +10,12 @@ export const postsApi = {
     }
     return data.map(parsePost);
   },
+
+  async getById(id: string): Promise<PostDto> {
+    const data = await requestJson(`/motorcycles?id=${id}`);
+    if (!Array.isArray(data) || data.length === 0) {
+      throw new Error('http_error:404');
+    }
+    return parsePost(data[0]);
+  },
 };
