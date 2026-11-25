@@ -1,7 +1,10 @@
-export type Topic = {
+import type { ImageSourcePropType } from 'react-native';
+
+export interface Topic {
   id: string;
   title: string;
   description: string;
-  authorId: string;
-  imageUrl?: any;
-};
+  imageUrl?: ImageSourcePropType;
+}
+
+export type Topics = Topic[];

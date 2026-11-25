@@ -2,11 +2,13 @@ import React from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
+import { Provider } from "react-redux";
+import { store } from "./src/app/store";
 
 import TopicScreen from './src/screens/TopicScreen';
 import AboutScreen from './src/screens/AboutScreen';
 import CatalogScreen from './src/screens/CatalogScreen';
+
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
