@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { apiManager } from '../api/apiManager';
+import { postsApi } from "../api/posts/postsApi";
 import { Topic } from '../types/Topic';
 import { PostDto } from '../api/posts/postDto';
 import { topics as fixtures } from '../fixtures/topics';
@@ -22,10 +22,10 @@ export function useCatalog() {
       try {
         const modelsAmountByMake = 7;
 
-        const yamahaData = await apiManager.posts.list('Yamaha', controller.signal);
-        const bmwData = await apiManager.posts.list('BMW', controller.signal);
-        const hondaData = await apiManager.posts.list('Honda', controller.signal);
-        const kawasakiData = await apiManager.posts.list('Kawasaki', controller.signal);
+        const yamahaData = await postsApi.list('Yamaha', controller.signal);
+        const bmwData = await postsApi.list('BMW', controller.signal);
+        const hondaData = await postsApi.list('Honda', controller.signal);
+        const kawasakiData = await postsApi.list('Kawasaki', controller.signal);
 
         const data: PostDto[] = [
               ...yamahaData.slice(0, modelsAmountByMake),
@@ -56,7 +56,7 @@ export function useCatalog() {
 
   const list = topics.filter((t) => {
     const bySearch = t.title.toLowerCase().includes(search.toLowerCase());
-    const byFilter = filter === '' || t.authorId === filter;
+    const byFilter = filter === '';
     return bySearch && byFilter;
   });
 

@@ -1,12 +1,10 @@
-import { apiManager } from '../../../api/apiManager';
-import type { Topic } from '../../../types/Topic';
+import { postsApi } from "../../../api/apiManager";
 
-export const fetchTopicsList = async ({ signal }: { signal?: AbortSignal }) => {
-    try {
-        const data = await apiManager.posts.list({ signal });
-        
-        return { data };
-    } catch (error: any) {
-        return { error: { message: 'Не удалось загрузить каталог' } };
-    }
+export const fetchPosts = async (signal?: AbortSignal) => {
+  try {
+    const data = await postsApi.list("", signal);
+    return { data };
+  } catch (error: any) {
+    return { error: { message: error.message || "Не удалось загрузить каталог" } };
+  }
 };

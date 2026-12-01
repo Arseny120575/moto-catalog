@@ -1,27 +1,21 @@
 import { requestJson } from "../shared/api/transportService";
-import { parsePost, PostDto } from "../api/posts/postDto";
+import type { Topic } from "../types/Topic";
 
 export const postsApi = {
-  async list(make?: string, signal?: AbortSignal): Promise<PostDto[]> {
-    // Если make не передан, используем 'kawasaki' (или 'yamaha') по умолчанию.
-    // Приводим к нижнему регистру, так как API Ninjas чувствителен к регистру.
-    const makeParam = (make || "kawasaki").toLowerCase();
+  async list(make?: string, signal?: AbortSignal): Promise<Topic[]> {
+    // Запрос к NHTSA
+    const endpoint = `/GetMakesForVehicleType/motorcycle?format=json`;
+    const response = await requestJson(endpoint, { signal });
     
-    // Формируем правильный путь с query-параметром
-    const endpoint = `/motorcycles?make=${makeParam}`;
-    
-    const data = await requestJson(endpoint, { signal });
-    if (!Array.isArray(data)) {
+    if (!response || !Array.isArray(response.Results)) {
       throw new Error("contract_error");
     }
-    return data.map(parsePost);
-  },
 
-  async getById(id: string): Promise<PostDto> {
-    const data = await requestJson(`/motorcycles?id=${id}`);
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("http_error:404");
-    }
-    return parsePost(data[0]);
+    return response.Results.map((item: any) => ({
+      id: String(item.MakeId),
+      title: item.MakeName,
+      description: "Марка мотоцикла (NHTSA)",
+      imageUrl: undefined, 
+    }));
   },
 };
