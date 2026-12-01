@@ -1,29 +1,16 @@
-// src/features/favorites/api/favoriteDemoService.ts
+let failNextId: string | null = null;
 
-type FailMap = Map<string, boolean>;
-
-class FavoriteDemoService {
-  private failMap: FailMap = new Map();
-
+export const favoriteDemoService = {
+  failNext(id: string) {
+    failNextId = id;
+  },
   async set(id: string, next: boolean): Promise<void> {
-    const shouldFail = this.failMap.get(id);
-    if (shouldFail) {
-      this.failMap.delete(id); // сбрасываем флаг после первой попытки
-    }
-
-    await new Promise<void>((resolve: () => void) => {
-  setTimeout(() => resolve(), 700);
-});
-
-    if (shouldFail) {
-      throw new Error('Изменение не подтверждено сервисом.');
-    }
-    return;
+    const shouldFail = failNextId === id;
+    if (shouldFail) failNextId = null;
+    
+    // Исправленная строка: обернули resolve в стрелочную функцию
+    await new Promise<void>(resolve => setTimeout(() => resolve(), 700));
+    
+    if (shouldFail) throw new Error("Учебная ошибка сервиса");
   }
-
-  failNext(id: string): void {
-    this.failMap.set(id, true);
-  }
-}
-
-export const favoriteDemoService = new FavoriteDemoService();
+};

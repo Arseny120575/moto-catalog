@@ -1,37 +1,20 @@
-import { createSelector } from '@reduxjs/toolkit';
+import { createSelector } from "@reduxjs/toolkit";
+import type { RootState } from "../../../app/store";
 
-interface FavoritesState {
-    selected: Record<string, boolean>;
-    pending: Record<string, boolean>;
-    error: Record<string, string | null>;
-}
+const selectSelected = (s: RootState) => s.favorites.selected;
 
-const selectFavorites = <T>(state: T): FavoritesState => (state as any).favorites;
-
-export const selectSelected = createSelector(
-    [selectFavorites],
-    (favorites) => favorites.selected
+export const selectFavoriteIds = createSelector(
+  [selectSelected],
+  (selected) => Object.keys(selected).filter(id => selected[id] === true)
 );
 
-export const selectFavoritedIds = createSelector(
-    [selectSelected],
-    (selected) => Object.keys(selected).filter((id) => selected[id] === true)
+export const selectFavoriteCount = createSelector(
+  [selectFavoriteIds],
+  (ids) => ids.length
 );
 
-export const selectIsFavorite = createSelector(
-    [selectFavorites, (_: unknown, id: string) => id],
-    (favorites, id) => !!favorites.selected[id]
-);
-
-export const selectPending = createSelector(
-    [selectFavorites, (_: unknown, id: string) => id],
-    (favorites, id) => favorites.pending[id] || false
-);
-
-export const selectError = createSelector(
-    [selectFavorites, (_: unknown, id: string) => id],
-    (favorites, id) => favorites.error[id] || null
-);
+export const selectIsFavorite = (s: RootState, id: string) => 
+  s.favorites.selected[id] === true;
 
 
 

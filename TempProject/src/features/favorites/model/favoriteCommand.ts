@@ -1,13 +1,11 @@
 import { nanoid } from "@reduxjs/toolkit";
 import type { AppDispatch, RootState } from "../../../app/store";
 import { started, succeeded, failed } from "./favoritesSlice";
-import { favoriteDemoService } from "../api/favoriteDemoService";
+import { favoriteDemoService } from "../api/favoriteDemoService"; 
 
-export const toggleFavorite =
-  (id: string) =>
-  async (dispatch: AppDispatch, getState: () => RootState): Promise<void> => {
+export const toggleFavorite = (id: string) => 
+  async (dispatch: AppDispatch, getState: () => RootState) => {
     const state = getState().favorites;
-
     if (state.pending[id]) return;
 
     const next = !state.selected[id];
@@ -18,13 +16,7 @@ export const toggleFavorite =
     try {
       await favoriteDemoService.set(id, next);
       dispatch(succeeded({ id, requestId }));
-    } catch (e) {
-      dispatch(
-        failed({
-          id,
-          requestId,
-          message: 'Изменение не подтверждено. Повторите попытку.',
-        })
-      );
+    } catch (error: any) {
+      dispatch(failed({ id, requestId, message: "Изменение не подтверждено. Повторите попытку." }));
     }
   };

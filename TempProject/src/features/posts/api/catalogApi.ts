@@ -1,25 +1,20 @@
-// src/features/posts/api/catalogApi.ts
-
-import { createApi, fakeBaseQuery } from '@reduxjs/toolkit/query/react';
-import type { Topics } from '../../../types/Topic';
+import { createApi, fakeBaseQuery } from "@reduxjs/toolkit/query/react";
+import { postsApi } from "../../../api/posts/postsApi"; 
+import type { Topic } from "../../../types/Topic";
 
 type ApiError = { message: string };
 
 export const catalogApi = createApi({
-  reducerPath: 'catalogApi',
+  reducerPath: "catalogApi",
   baseQuery: fakeBaseQuery<ApiError>(),
   endpoints: (build) => ({
-    getTopics: build.query<Topics, void>({
+    getTopics: build.query<Topic[], void>({
       async queryFn(_arg, { signal }) {
         try {
-          const { topics } = await import('../../../fixtures/topics');
-          
-          return { data: topics };
-        } catch (error) {
-          console.error('Ошибка загрузки каталога:', error);
-          return {
-            error: { message: 'Не удалось загрузить каталог' },
-          };
+          const data = await postsApi.list("", signal);
+          return { data: data as unknown as Topic[] };
+        } catch (error: any) {
+          return { error: { message: error.message || "Не удалось загрузить каталог" } };
         }
       },
     }),
@@ -27,8 +22,6 @@ export const catalogApi = createApi({
 });
 
 export const { useGetTopicsQuery } = catalogApi;
-
-
 
 
 
