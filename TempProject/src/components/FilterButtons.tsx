@@ -11,37 +11,55 @@ interface Props {
 
 export function FilterButtons({ filter, onFilterChange, onReset }: Props) {
   return (
-    <View style={styles.row}>
+    <View style={styles.container}>
+      <Pressable
+        style={[styles.btn, filter === '' && styles.btnOn]}
+        onPress={onReset}
+      >
+        <Text style={[styles.btnText, filter === '' && styles.btnTextOn]}>Все</Text>
+      </Pressable>
+
       {BRANDS.map((brand) => (
         <Pressable
           key={brand}
           style={[styles.btn, filter === brand && styles.btnOn]}
           onPress={() => onFilterChange(brand)}
         >
-          <Text>{brand}</Text>
+          <Text style={[styles.btnText, filter === brand && styles.btnTextOn]}>
+            {brand}
+          </Text>
         </Pressable>
       ))}
-
-      <Pressable style={styles.btn} onPress={() => onReset()}>
-        <Text>Сброс</Text>
-      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  row: {
+  container: {
     flexDirection: 'row',
-    paddingHorizontal: 16,
     flexWrap: 'wrap',
-    gap: 8,
+    paddingHorizontal: 16,
+    marginBottom: 12,
+    gap: 6,
   },
   btn: {
-    padding: 8,
-    backgroundColor: '#ddd',
-    borderRadius: 8,
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    backgroundColor: '#f0f0f0',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
   },
   btnOn: {
-    backgroundColor: '#4CAF50',
+    backgroundColor: '#007bff',
+    borderColor: '#007bff',
+  },
+  btnText: {
+    fontSize: 14.5,
+    color: '#333',
+    fontWeight: '500',
+  },
+  btnTextOn: {
+    color: '#fff',
   },
 });

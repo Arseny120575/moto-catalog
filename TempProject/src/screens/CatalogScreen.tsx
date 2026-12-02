@@ -1,97 +1,146 @@
 import React from 'react';
-import {
-  SafeAreaView, Text, TextInput, FlatList, Pressable,
-  StyleSheet, ActivityIndicator
-} from 'react-native';
-import { TopicCard } from '../components/TopicCard';
-import { FilterButtons } from '../components/FilterButtons';
+import { SafeAreaView, Text, StyleSheet, FlatList, TouchableOpacity, View, ActivityIndicator, TextInput } from 'react-native';
 import { useCatalog } from '../hooks/useCatalog';
+import { useAppDispatch, useAppSelector } from '../app/hooks';
+import { toggleFavorite } from '../features/favorites/model/favoriteCommand';
+import { selectIsFavorite } from '../features/favorites/model/selectors';
+import { favoriteDemoService } from '../features/favorites/api/favoriteDemoService';
+import { FilterButtons } from '../components/FilterButtons';
 
 export default function CatalogScreen({ navigation }: any) {
-  const {
-    search, setSearch, filter, setFilter, selected, toggle,
-    list, resetAll, loading, error, useDemo, enableDemo,
-  } = useCatalog();
+  const dispatch = useAppDispatch();
+  const { list, loading, error, search, setSearch, filter, setFilter } = useCatalog();
 
-  if (loading) {
-    return (
-      <SafeAreaView style={styles.center}>
-        <ActivityIndicator size="large" />
-        <Text style={styles.loadingText}>Загрузка...</Text>
-      </SafeAreaView>
-    );
-  }
+  const ItemRow = ({ item }: any) => {
+    const isFav = useAppSelector((state) => selectIsFavorite(state, item.id));
 
-  if (error) {
+    const firstLetter = item.title ? item.title.charAt(0).toUpperCase() : '?';
+    const colors = ['#FFB6C1', '#ADD8E6', '#90EE90', '#FFD700', '#DDA0DD'];
+    const bgColor = colors[item.title ? item.title.length % colors.length : 0];
+
     return (
-      <SafeAreaView style={styles.center}>
-        <Text style={styles.errorText}>{error}</Text>
-        <Pressable style={styles.demoBtn} onPress={enableDemo}>
-          <Text style={styles.demoBtnText}>Включить демо-данные</Text>
-        </Pressable>
-      </SafeAreaView>
+      <TouchableOpacity
+        onPress={() => navigation.navigate('Topic', { topic: item })}
+        style={styles.card}
+      >
+        <View style={[styles.imagePlaceholder, { backgroundColor: bgColor }]}>
+          <Text style={styles.imageText}>{firstLetter}</Text>
+        </View>
+
+        <View style={styles.cardBottom}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.title}>{item.title}</Text>
+            <Text style={styles.desc}>{item.description}</Text>
+          </View>
+
+          <View style={styles.favContainer}>
+            <TouchableOpacity onPress={() => dispatch(toggleFavorite(item.id))}>
+              <Text style={{ fontSize: 24 }}>{isFav ? '❤️' : '🤍'}</Text>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => favoriteDemoService.failNext(item.id)}>
+              <Text style={{ fontSize: 10, color: 'grey', marginTop: 4 }}>failNext</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </TouchableOpacity>
     );
-  }
+  };
+
+  if (loading) return <SafeAreaView style={styles.container}><ActivityIndicator size="large" color="#0000ff" /></SafeAreaView>;
+  if (error) return <SafeAreaView style={styles.container}><Text style={styles.error}>{error}</Text></SafeAreaView>;
 
   return (
     <SafeAreaView style={styles.container}>
-      <Text style={styles.header}>🏍️ MotoGuide</Text>
+      <View style={styles.innerContainer}>
+        <TextInput 
+          style={styles.input} 
+          placeholder="Поиск..." 
+          value={search} 
+          onChangeText={setSearch} 
+        />
+        
+        <FilterButtons 
+          filter={filter} 
+          onFilterChange={setFilter} 
+          onReset={() => setFilter('')} 
+        />
+        <Text style={styles.foundCount}>
+          Найдено: {list.length} шт.
+        </Text>
 
-      {useDemo && <Text style={styles.demoLabel}>ДЕМО-ДАННЫЕ</Text>}
-
-      <TextInput
-        style={styles.input}
-        placeholder="Поиск..."
-        value={search}
-        onChangeText={setSearch}
-      />
-
-      <FilterButtons
-        filter={filter}
-        onFilterChange={setFilter}
-        onReset={resetAll}
-      />
-
-      <Text style={styles.counter}>Выбрано: {selected.length}</Text>
-
-      {list.length === 0 ? (
-        <Text style={styles.empty}>Ничего не найдено</Text>
-      ) : (
         <FlatList
           data={list}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <TopicCard
-              title={item.title}
-              description={item.description}
-              imageUrl={item.imageUrl}
-              onPress={() => {
-                // Передаем все нужные данные для карточки
-                navigation.navigate('Topic', {
-                  title: item.title,
-                  description: item.description,
-                  imageUrl: item.imageUrl,
-                  brand: item.authorId // В наших данных authorId хранит марку (Yamaha, BMW и т.д.)
-                });
-              }}
-            />
-          )}
+          keyExtractor={(item: any, index) => item.id?.toString() || index.toString()}
+          renderItem={({ item }) => <ItemRow item={item} />}
+          ListEmptyComponent={() => <Text style={styles.empty}>Ничего не найдено</Text>}
+          contentContainerStyle={{ paddingBottom: 20 }}
         />
-      )}
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f5f5f5' },
-  center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  header: { fontSize: 24, fontWeight: 'bold', padding: 16, paddingTop: 40, backgroundColor: '#fff' },
-  input: { backgroundColor: '#fff', margin: 16, padding: 12, borderRadius: 8 },
-  counter: { paddingHorizontal: 16, paddingBottom: 8, fontWeight: 'bold' },
-  loadingText: { marginTop: 12, fontSize: 16, color: '#555' },
-  errorText: { fontSize: 16, color: 'red', marginBottom: 16, textAlign: 'center' },
-  demoBtn: { padding: 12, backgroundColor: '#4CAF50', borderRadius: 8 },
-  demoBtnText: { color: '#fff', fontWeight: 'bold' },
-  demoLabel: { backgroundColor: '#FFF0F7', padding: 8, textAlign: 'center', fontWeight: 'bold' },
-  empty: { textAlign: 'center', padding: 32, color: '#888', fontSize: 16 },
+  innerContainer: { flex: 1, paddingTop: 16 },
+  input: { 
+    borderWidth: 1, 
+    borderColor: '#ccc', 
+    padding: 10, 
+    marginBottom: 16, 
+    borderRadius: 8, 
+    color: '#000',
+    marginHorizontal: 16,
+    backgroundColor: '#fff',
+  },
+  // Стиль для счетчика
+  foundCount: {
+    fontSize: 14,
+    color: '#666',
+    marginHorizontal: 16,
+    marginBottom: 12,
+    fontWeight: '500',
+  },
+  card: {
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginBottom: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#ccc',
+    overflow: 'hidden',
+    elevation: 2,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  imagePlaceholder: {
+    width: '100%',
+    height: 140,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderColor: '#ccc',
+  },
+  imageText: {
+    fontSize: 60,
+    fontWeight: 'bold',
+    color: '#fff',
+  },
+  cardBottom: {
+    flexDirection: 'row',
+    padding: 12,
+    alignItems: 'center',
+    backgroundColor: '#fff',
+  },
+  title: { fontSize: 16, fontWeight: 'bold', color: '#000', marginBottom: 4 },
+  desc: { fontSize: 14, color: '#666' },
+  favContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingLeft: 10,
+  },
+  error: { fontSize: 16, color: 'red', textAlign: 'center', marginBottom: 16 },
+  empty: { textAlign: 'center', marginTop: 20, color: '#999' },
 });
