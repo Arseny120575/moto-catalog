@@ -3,8 +3,7 @@ import { parsePost, PostDto } from './postDto';
 
 export const postsApi = {
   async list(make?: string, signal?: AbortSignal): Promise<PostDto[]> {
-    const makeParam = (make || "JIALING").toLowerCase();
-    const endpoint = `/motorcycles?make=${makeParam}`;
+    const endpoint = make ? `/motorcycles?make=${make}` : 'motorcycles?make=kawasaki&model=ninja';
     const data = await requestJson(endpoint, { signal });
     if (!Array.isArray(data)) {
       throw new Error('contract_error');

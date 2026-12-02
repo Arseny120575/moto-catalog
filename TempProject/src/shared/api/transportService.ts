@@ -1,5 +1,5 @@
-const BASE_URL = "https://api.api-ninjas.com/v1";
-const API_KEY = "47R5F3pQhLhY3BpfKrG8nJ584kmP56cyOuA";
+const BASE_URL = "https://api.api-ninjas.com/v1/";
+const API_KEY = "pFy983j9JYPkstnPpUrPglvuTlD9ZcZdEvTlpyvm";
 
 export async function requestJson(path: string, options?: { signal?: AbortSignal }) {
   const url = BASE_URL + path;
@@ -18,7 +18,7 @@ export async function requestJson(path: string, options?: { signal?: AbortSignal
       method: "GET",
       headers: { 
         "X-Api-Key": API_KEY, 
-        "Accept": "application/json" 
+        "Accept": "application/json"
       },
       signal: controller.signal,
     });
