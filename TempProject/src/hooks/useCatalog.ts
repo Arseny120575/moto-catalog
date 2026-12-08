@@ -55,13 +55,37 @@ export function useCatalog() {
             description: `${year} • ${type}`.trim(),
             authorId: makeName,
             
-            imageUrl: (() => {
+            imageUrl: (() => {                          //просто эксперемент с картинками в карточках 
               const make = makeName.toLowerCase();
-              if (make.includes('yamaha')) return 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=150&h=150&fit=crop';
-              if (make.includes('bmw')) return 'https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?w=150&h=150&fit=crop';
-              if (make.includes('honda')) return 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?w=150&h=150&fit=crop';
-              if (make.includes('kawasaki')) return 'https://images.unsplash.com/photo-1558980664-10ea31037b78?w=150&h=150&fit=crop';
-              return 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?w=150&h=150&fit=crop';
+              const idx = index % 2; // Чередую 0 и 1
+
+              // РАБОЧИЕ ССЫЛКИ
+              const yamahaImgs = [
+                'https://images.pexels.com/photos/2393835/pexels-photo-2393835.jpeg?auto=compress&cs=tinysrgb&w=800',
+                'https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=800'
+              ];
+
+              const hondaImgs = [
+                'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=800',
+                'https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg?auto=compress&cs=tinysrgb&w=800'
+              ];
+
+              const bmwImgs = [
+                'https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=800', // Ссылка от Yamaha
+                'https://images.pexels.com/photos/2393835/pexels-photo-2393835.jpeg?auto=compress&cs=tinysrgb&w=800'
+              ];
+
+              const kawasakiImgs = [
+                'https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg?auto=compress&cs=tinysrgb&w=800', // Ссылка от Honda
+                'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=800'
+              ];
+
+              if (make.includes('yamaha')) return yamahaImgs[idx];
+              if (make.includes('bmw')) return bmwImgs[idx];
+              if (make.includes('honda')) return hondaImgs[idx];
+              if (make.includes('kawasaki')) return kawasakiImgs[idx];
+
+              return yamahaImgs[0];
             })(),
             
             specs: [
