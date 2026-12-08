@@ -40,7 +40,7 @@
     return (
       <SafeAreaView style={styles.container}>
         
-        <Text style={styles.header}> В избранном: {favoriteCount} шт. </Text>  // вводим счётчик в заголовке
+        <Text style={styles.header}> В избранном: {favoriteCount} шт. </Text>
 
         {favoriteTopics.length === 0 ? (
           <View style={styles.emptyContainer}>
