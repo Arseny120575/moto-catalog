@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, Text, StyleSheet, View, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { SafeAreaView, Text, StyleSheet, View, TouchableOpacity, ScrollView, Image, Alert, Linking } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { toggleFavorite } from '../features/favorites/model/favoriteCommand';
 import { selectIsFavorite } from '../features/favorites/model/selectors';
