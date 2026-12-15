@@ -1,14 +1,35 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaView, Text, StyleSheet, View, TouchableOpacity, ScrollView, Image } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { toggleFavorite } from '../features/favorites/model/favoriteCommand';
 import { selectIsFavorite } from '../features/favorites/model/selectors';
 import { shareMotorcycle } from '../utils/shareUtils';
+import { useCatalog } from '../hooks/useCatalog';
 
 export default function TopicScreen({ route, navigation }: any) {
-  const { topic } = route.params;
+  const initialTopic = route.params?.topic;
+  const id = route.params?.id ?? initialTopic?.id;
+
+  const [topic, setTopic] = useState(initialTopic);
+  const { list } = useCatalog();
+
+  useEffect(() => {
+    if (!topic && id && list.length > 0) {
+      const found = list.find((m: any) => m.id === String(id));
+      setTopic(found ?? null);
+    }
+  }, [id, topic, list]);
+
   const dispatch = useAppDispatch();
-  const isFav = useAppSelector((state) => selectIsFavorite(state, topic.id));
+  const isFav = useAppSelector((state) => selectIsFavorite(state, topic?.id));
+
+  if (!topic) {
+    return (
+      <SafeAreaView style={styles.container}>
+        <Text style={{ padding: 24 }}>Загрузка...</Text>
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -33,12 +54,8 @@ export default function TopicScreen({ route, navigation }: any) {
             </View>
           )}
 
-          {/* Кнопка Поделиться */}
-          <TouchableOpacity 
-            style={styles.shareButton} 
-            onPress={() => shareMotorcycle(topic)}
-          >
-            <Text style={styles.shareButtonText}>🔗 Поделиться карточкой</Text>
+          <TouchableOpacity style={styles.shareButton} onPress={() => shareMotorcycle(topic)}>
+            <Text style={styles.shareButtonText}>Поделиться карточкой</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -66,7 +83,7 @@ const styles = StyleSheet.create({
   specRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 8 },
   bullet: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#007bff', marginRight: 8, marginTop: 6 },
   specText: { fontSize: 15, color: '#333', flex: 1, lineHeight: 20 },
-  shareButton: { backgroundColor: '#2196F3', padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 12 },
+  shareButton: { backgroundColor: '#2196f3', padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 12 },
   shareButtonText: { fontSize: 16, fontWeight: 'bold', color: '#fff' },
   favButton: { padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 40 },
   favButtonText: { fontSize: 16, fontWeight: 'bold', color: '#333' },

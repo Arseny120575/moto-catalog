@@ -3,9 +3,9 @@ import { Share, Alert } from 'react-native';
 
 export const shareMotorcycle = async (topic: any) => {
   try {
-    
-    const message = `Посмотри, какой крутой мотоцикл: ${topic.title}!\nID карточки: ${topic.id}`;
-    
+    const link = `exp+tempproject://motorcycle/${topic.id}`;
+    const message = `Посмотри, какой крутой мотоцикл: ${topic.title}!\n${link}`;
+
     await Share.share({
       message: message,
       title: `Мотоцикл: ${topic.title}`,

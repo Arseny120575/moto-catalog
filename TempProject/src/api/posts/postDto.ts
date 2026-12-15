@@ -1,4 +1,5 @@
 export type PostDto = {
+  id: string;
   make: string;
   model: string;
   year: string;
@@ -29,8 +30,10 @@ export function parsePost(value: unknown): PostDto {
     throw new Error('contract_error');
   }
 
-  // Возвращаем ВСЕ данные, которые приходят, преобразуя их в строки
+  const id = `${p.make}-${p.model}-${p.year}`;
+
   return {
+    id,
     make: p.make,
     model: p.model,
     year: p.year,

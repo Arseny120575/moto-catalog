@@ -1,4 +1,15 @@
 {
-  "name": "TempProject",
-  "displayName": "TempProject"
+  "expo": {
+    "scheme": "tempproject",
+    "android": {
+      "package": "com.anonymous.tempproject",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [{ "scheme": "tempproject" }],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    }
+  }
 }
