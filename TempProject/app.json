@@ -1,6 +1,18 @@
 {
   "expo": {
+    "name": "TempProject",
+    "displayName": "TempProject",
     "scheme": "tempproject",
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Камера нужна для фото к карточке.",
+          "photosPermission": "Выберите фото для карточки.",
+          "microphonePermission": false
+        }
+      ]
+    ],
     "android": {
       "package": "com.anonymous.tempproject",
       "intentFilters": [
