@@ -13,12 +13,25 @@ import FavoritesScreen from './src/features/favorites/ui/FavoritesScreen';
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
 
+const linking = {
+  prefixes: [
+    'exp+tempproject://',
+    'exptempproject://',
+    'tempproject://',
+  ],
+  config: {
+    screens: {
+      Topic: 'motorcycle/:id',
+    },
+  },
+};
+
 function Tabs() {
   return (
     <Tab.Navigator
       screenOptions={{
-        headerTitleAlign: 'center', // Выравнивание по центру
-        headerTitleStyle: { fontWeight: 'bold' }, // Жирный шрифт
+        headerTitleAlign: 'center',
+        headerTitleStyle: { fontWeight: 'bold' },
       }}
     >
       <Tab.Screen
@@ -32,12 +45,12 @@ function Tabs() {
       <Tab.Screen
         name="Избранное"
         component={FavoritesScreen}
-        options={{ headerTitle: '❤ Избранное ❤'}}
+        options={{ headerTitle: '♥ Избранное ♥' }}
       />
       <Tab.Screen
         name="О приложении"
         component={AboutScreen}
-        options={{ headerTitle: '📝 Приложении 📝'}}
+        options={{ headerTitle: '📄 Приложение 📄' }}
       />
     </Tab.Navigator>
   );
@@ -46,7 +59,7 @@ function Tabs() {
 export default function App() {
   return (
     <Provider store={store}>
-      <NavigationContainer>
+      <NavigationContainer linking={linking}>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
           <Stack.Screen name="MainTabs" component={Tabs} />
           <Stack.Screen

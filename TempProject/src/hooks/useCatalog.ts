@@ -117,7 +117,7 @@ export function useCatalog() {
     return () => controller.abort();
   }, []);
 
-  // ИСПРАВЛЕНО: правильная логика фильтрации
+  // Правильная логика фильтрации
   const list = topics.filter((t) => {
     const bySearch = t.title.toLowerCase().includes(search.toLowerCase());
     const byFilter = filter === '' || t.title.toLowerCase().includes(filter.toLowerCase());

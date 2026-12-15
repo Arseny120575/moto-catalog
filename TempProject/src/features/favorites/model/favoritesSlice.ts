@@ -8,7 +8,11 @@ export type FavoritesState = {
   errors: Record<string, string | undefined>;
 };
 
-const initialState: FavoritesState = { selected: {}, pending: {}, errors: {} };
+const initialState: FavoritesState = { 
+  selected: {}, 
+  pending: {}, 
+  errors: {} 
+};
 
 const favoritesSlice = createSlice({
   name: "favorites",

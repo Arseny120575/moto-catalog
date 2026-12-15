@@ -11,6 +11,7 @@ export const toggleFavorite = (id: string) =>
     const next = !state.selected[id];
     const requestId = nanoid();
 
+
     dispatch(started({ id, next, requestId }));
 
     try {
