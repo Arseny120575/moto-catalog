@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView, Text, StyleSheet, View, TouchableOpacity, Image, Alert, Linking } from 'react-native';
+import { SafeAreaView, ScrollView, Text, StyleSheet, View, TouchableOpacity, Image, Alert, Linking } from 'react-native';
 import { takePhoto, pickFromLibrary, deletePhotoFile, resolvePhotoUri } from '../features/cardPlatform/photo';
 
 export default function CameraScreen() {
@@ -59,7 +59,8 @@ export default function CameraScreen() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
+      <ScrollView
+    contentContainerStyle={styles.content}>
         <Text style={styles.hint}>
           Здесь вы можете сделать и сохранить фото своей мото-техники на память.
           Теперь не придётся долго искать в галерее.
@@ -82,11 +83,15 @@ export default function CameraScreen() {
         {error && <Text style={styles.error}>{error}</Text>}
 
         {photoPath ? (
+          <>
           <Image source={{ uri: resolvePhotoUri(photoPath) }} style={styles.preview} resizeMode="cover" />
+          <Image source={{ uri: resolvePhotoUri(photoPath) }} style={styles.preview} resizeMode="cover" />
+          <Image source={{ uri: resolvePhotoUri(photoPath) }} style={styles.preview} resizeMode="cover" />
+          </>
         ) : (
           <View style={styles.placeholder}><Text style={styles.placeholderText}>Фото не сделано</Text></View>
         )}
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -95,7 +100,7 @@ const R = 8;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#fff' },
-  content: { flex: 1, paddingHorizontal: 24, paddingTop: 16 },
+  content: { paddingHorizontal: 24, paddingTop: 16 },
   hint: { fontSize: 14, lineHeight: 20, color: '#666', textAlign: 'center', marginBottom: 20 },
 
   button: { width: '100%', backgroundColor: '#4caf50', padding: 16, borderRadius: R, alignItems: 'center', marginBottom: 12 },
