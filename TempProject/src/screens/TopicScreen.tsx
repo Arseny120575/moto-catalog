@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, Text, StyleSheet, View, TouchableOpacity, ScrollView, Image, Alert, Linking } from 'react-native';
+import { SafeAreaView, Text, StyleSheet, View, Pressable, ScrollView, Image } from 'react-native';
 import { useAppDispatch, useAppSelector } from '../app/hooks';
 import { toggleFavorite } from '../features/favorites/model/favoriteCommand';
 import { selectIsFavorite } from '../features/favorites/model/selectors';
 import { shareMotorcycle } from '../utils/shareUtils';
 import { useCatalog } from '../hooks/useCatalog';
+import { useFavoriteSound } from '../hooks/useFavoriteSound';
 
 export default function TopicScreen({ route, navigation }: any) {
   const initialTopic = route.params?.topic;
@@ -22,6 +23,7 @@ export default function TopicScreen({ route, navigation }: any) {
 
   const dispatch = useAppDispatch();
   const isFav = useAppSelector((state) => selectIsFavorite(state, topic?.id));
+  const { playFavoriteSound } = useFavoriteSound();
 
   if (!topic) {
     return (
@@ -54,18 +56,24 @@ export default function TopicScreen({ route, navigation }: any) {
             </View>
           )}
 
-          <TouchableOpacity style={styles.shareButton} onPress={() => shareMotorcycle(topic)}>
+          <Pressable style={styles.shareButton} onPress={() => shareMotorcycle(topic)}>
             <Text style={styles.shareButtonText}>Поделиться карточкой</Text>
-          </TouchableOpacity>
+          </Pressable>
 
-          <TouchableOpacity
-            onPress={() => dispatch(toggleFavorite(topic.id))}
+          <Pressable
+            onPress={() => {
+              if (!isFav) {
+                playFavoriteSound();
+              }
+              dispatch(toggleFavorite(topic.id));
+            }}
+            android_disableSound={true}
             style={[styles.favButton, { backgroundColor: isFav ? '#ffcccc' : '#e0e0e0' }]}
           >
             <Text style={styles.favButtonText}>
               {isFav ? 'Убрать из избранного' : 'Добавить в избранное'}
             </Text>
-          </TouchableOpacity>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -83,7 +91,7 @@ const styles = StyleSheet.create({
   specRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 8 },
   bullet: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#007bff', marginRight: 8, marginTop: 6 },
   specText: { fontSize: 15, color: '#333', flex: 1, lineHeight: 20 },
-  shareButton: { backgroundColor: '#2196f3', padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 12 },
+  shareButton: { backgroundColor: '#2196F3', padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 12 },
   shareButtonText: { fontSize: 16, fontWeight: 'bold', color: '#fff' },
   favButton: { padding: 16, borderRadius: 8, alignItems: 'center', marginBottom: 40 },
   favButtonText: { fontSize: 16, fontWeight: 'bold', color: '#333' },

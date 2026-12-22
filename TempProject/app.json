@@ -1,8 +1,9 @@
 {
   "expo": {
     "name": "TempProject",
-    "displayName": "TempProject",
+    "displayName": "MotoGuide",
     "scheme": "tempproject",
+    "icon": "./src/assets/brand/icon.png",
     "plugins": [
       [
         "expo-image-picker",
@@ -11,10 +12,36 @@
           "photosPermission": "Выберите фото для карточки.",
           "microphonePermission": false
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./src/assets/brand/splash.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#F4F7FA"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "fonts": ["./src/assets/fonts/Unbounded-Regular.ttf"]
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
       ]
     ],
     "android": {
       "package": "com.anonymous.tempproject",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/brand/adaptive-foreground.png",
+        "backgroundColor": "#F4F7FA"
+      },
       "intentFilters": [
         {
           "action": "VIEW",

@@ -23,6 +23,7 @@ export type CardPlatformData = {
   version: 1;
   cardId: string;
   photo?: CardPhoto | null;
+  photos?: CardPhoto[];
   location?: CardLocation | null;
   reminder?: CardReminder | null;
 };
