@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Provider } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { store } from './src/app/store';
 import TopicScreen from './src/screens/TopicScreen';
@@ -64,7 +65,7 @@ function Tabs() {
         name="Избранное"
         component={FavoritesScreen}
         options={{
-          headerTitle: '♥ Избранное ♥',
+          headerTitle: '❤️ Избранное ❤️',
           tabBarLabel: 'Избранное',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="heart" size={size} color={color} />
@@ -88,20 +89,22 @@ function Tabs() {
 
 export default function App() {
   return (
-    <Provider store={store}>
-      <NavigationContainer linking={linking}>
-        <Stack.Navigator screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="MainTabs" component={Tabs} />
-          <Stack.Screen
-            name="Topic"
-            component={TopicScreen}
-            options={{
-              headerShown: true,
-              title: 'Карточка',
-            }}
-          />
-        </Stack.Navigator>
-      </NavigationContainer>
-    </Provider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <Provider store={store}>
+        <NavigationContainer linking={linking}>
+          <Stack.Navigator screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="MainTabs" component={Tabs} />
+            <Stack.Screen
+              name="Topic"
+              component={TopicScreen}
+              options={{
+                headerShown: true,
+                title: 'Карточка',
+              }}
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </Provider>
+    </GestureHandlerRootView>
   );
 }

@@ -61,23 +61,23 @@ export function useCatalog() {
 
               // РАБОЧИЕ ССЫЛКИ
               const yamahaImgs = [
-                'https://images.pexels.com/photos/2393835/pexels-photo-2393835.jpeg?auto=compress&cs=tinysrgb&w=800',
-                'https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=800'
+                'https://avatars.mds.yandex.net/i?id=2b04ee1f47053e96d6613b4587434a7f_l-9866502-images-thumbs&n=13',
+                'https://resizer.mail.ru/p/efa9a50d-0d72-506b-b704-b055f6d4431a/AQAB59fQzu_1-mvVsmiyE-RGhmN5Ta5VDv7DgMRQTtYH0BmrfZnBmrZ2Y1Fsz32y_vNb4YfeWPT2SZNrXkeOXsv3dZ8.jpg',
               ];
 
               const hondaImgs = [
-                'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=800',
-                'https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg?auto=compress&cs=tinysrgb&w=800'
+                'https://in-moto.ru/wp-content/uploads/2020/11/2021-Honda-CB1000R-15-scaled-1.jpg',
+                'https://avatars.avto.ru/get-autoru-vos/1977683/69b30ea847ca265b190b807502027000/1200x900',
               ];
 
               const bmwImgs = [
-                'https://images.pexels.com/photos/1413412/pexels-photo-1413412.jpeg?auto=compress&cs=tinysrgb&w=800', // Ссылка от Yamaha
-                'https://images.pexels.com/photos/2393835/pexels-photo-2393835.jpeg?auto=compress&cs=tinysrgb&w=800'
+                'https://i.pinimg.com/originals/29/02/52/290252082ab5695d1208c582e9cca18f.jpg',
+                'https://semoto.by/wp-content/uploads/2025/06/naklejki-na-motocykle-775.jpg',
               ];
 
               const kawasakiImgs = [
-                'https://images.pexels.com/photos/1119796/pexels-photo-1119796.jpeg?auto=compress&cs=tinysrgb&w=800', // Ссылка от Honda
-                'https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg?auto=compress&cs=tinysrgb&w=800'
+                'https://avatars.mds.yandex.net/i?id=054dceb8dfe97b851ff50c4d5791827c_l-4904464-images-thumbs&n=13',
+                'https://avatars.mds.yandex.net/i?id=7f618d88e8b51be47efa10c5a886a415_l-4611905-images-thumbs&n=13  ',
               ];
 
               if (make.includes('yamaha')) return yamahaImgs[idx];
