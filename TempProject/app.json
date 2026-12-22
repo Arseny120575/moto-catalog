@@ -8,7 +8,7 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Камера нужна для фото к карточке.",
+          "cameraPermission": "Камера нужна для фото.",
           "photosPermission": "Выберите фото для карточки.",
           "microphonePermission": false
         }

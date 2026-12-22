@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { SafeAreaView, Text, StyleSheet, FlatList, Pressable, View, Alert } from 'react-native';
+import { SafeAreaView, Text, StyleSheet, FlatList, Pressable, View, Alert, Image } from 'react-native';
 import ReanimatedSwipeable from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { useCatalog } from '../../../hooks/useCatalog';
 import { useAppDispatch, useAppSelector } from '../../../app/hooks';
@@ -83,7 +83,14 @@ export default function FavoritesScreen({ navigation }: any) {
     <SafeAreaView style={styles.container}>
       {favoriteTopics.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Text style={styles.emptyText}>Избранное пусто. Добавьте товары в каталог.</Text>
+          <Image
+            source={require('../../../assets/images/empty-favorites.png')}
+            style={styles.emptyImage}
+            resizeMode="cover"
+          />
+          <Text style={styles.emptyText}>
+            Избранное пусто. Добавьте мотоциклы в каталог.
+          </Text>
         </View>
       ) : (
         <FlatList
@@ -98,24 +105,39 @@ export default function FavoritesScreen({ navigation }: any) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, padding: 16, backgroundColor: '#fff' },
-  card: { flexDirection: 'row', paddingVertical: 12, borderBottomWidth: 1, borderColor: '#eee', alignItems: 'center', backgroundColor: '#fff' },
+  container: { flex: 1, backgroundColor: '#fff' },
+  card: { flexDirection: 'row', paddingVertical: 12, paddingHorizontal: 16, borderBottomWidth: 1, borderColor: '#eee', alignItems: 'center', backgroundColor: '#fff' },
   title: { fontSize: 16, fontWeight: 'bold', color: '#000' },
   desc: { fontSize: 14, color: '#666', marginTop: 4 },
   favButton: { padding: 8 },
-  emptyContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  emptyText: { fontSize: 16, color: '#999', textAlign: 'center' },
+
+  emptyContainer: {
+    flex: 1,
+    position: 'relative',
+  },
+  emptyImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: 'auto',
+    height: 'auto',
+    opacity: 0.70,
+    borderRadius: 0,
+  },
+  emptyText: {
+    position: 'absolute',
+    top: 80,
+    left: 24,
+    right: 24,
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#111',
+    textAlign: 'center',
+    zIndex: 1,
+  },
+
   deleteAction: { backgroundColor: '#ff3b30', justifyContent: 'center', alignItems: 'center', width: 90, height: '100%' },
   deleteActionText: { color: '#fff', fontWeight: 'bold', fontSize: 14 },
 });
-
-
-
-
-//верные пути, которые, вроде работают 🤣
-//port React from 'react';
-//port { SafeAreaView, Text, StyleSheet, FlatList, TouchableOpacity, View } from 'react-native';
-//port { useCatalog } from '../../../hooks/useCatalog';
-//port { useAppDispatch, useAppSelector } from '../../../app/hooks';
-//port { toggleFavorite } from '../../favorites/model/favoriteCommand';
-//port { selectFavoriteIds, selectIsFavorite } from '../../favorites/model/selectors';
